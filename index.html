@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EncontreRPG - Encontre seu grupo de RPG aqui!</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-container">
+                <h1 class="logo">EncontreRPG</h1>
+                <p class="subtitle">Encontre seu grupo de RPG aqui!</p>
+                <p class="header-report">Viu algo de errado? Faça uma denúncia clicando no <i class="ph ph-flag"></i></p>
+                <p class="header-contact">Você tem alguma dúvida? Mande mensagem para o Discord: <span class="discord-highlight">encontrerpg</span></p>
+            </div>
+            <nav id="main-nav">
+                <div id="admin-panel-container"></div>
+                <div id="auth-container"></div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tabs-container">
+            <button class="tab-button active" data-tab="mestres">
+                <i class="ph-fill ph-crown"></i> Mestres Buscando Jogadores
+            </button>
+            <button class="tab-button" data-tab="jogadores">
+                <i class="ph-fill ph-users"></i> Jogadores Buscando Mesas
+            </button>
+        </section>
+
+        <section class="search-filter-container">
+            <div class="search-bar">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Buscar por nome, título, gênero, sistema...">
+            </div>
+             <div id="creation-buttons" class="hidden">
+                <button class="btn btn-primary" id="btn-criar-mesa">
+                    <i class="ph ph-scroll"></i> Criar Mesa
+                </button>
+                <button class="btn btn-primary" id="btn-anunciar-jogador">
+                    <i class="ph ph-user-plus"></i> Anunciar como Jogador
+                </button>
+            </div>
+        </section>
+        
+        <section id="posts-container" class="posts-grid">
+            </section>
+
+        <div id="load-more-container" class="hidden">
+            <button id="load-more-btn" class="btn">Carregar Mais</button>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+           <p><strong>EncontreRPG</strong> - Criado com <i class="ph-fill ph-heart"></i> pela comunidade RPGista!</p>
+        </div>
+    </footer>
+
+    <div id="modal-mesa" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close-btn"><i class="ph ph-x"></i></button>
+            <h2 id="modal-mesa-title">Criar Nova Mesa de RPG</h2>
+            <form id="form-criar-mesa">
+                <input type="hidden" id="edit-mesa-id">
+                <div class="form-group">
+                    <input type="text" id="titulo-campanha" required placeholder="Título da Campanha" maxlength="70">
+                    
+                </div>
+                <div class="form-group">
+                    <input type="text" id="discord-mesa" required placeholder="Seu Discord (Ex: nome0000)"  maxlength="35">
+                </div>
+                <div class="form-group form-group-row">
+                    <div class="input-wrapper">
+                        <label for="vagas">Vagas</label>
+                        <input type="number" id="vagas" min="1" max="6" value="3" required>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Tipo de Mesa</label>
+                        <div class="radio-group-styled">
+                            <input type="radio" name="tipo-mesa" value="Gratuita" id="tipo-gratuita" checked>
+                            <label for="tipo-gratuita">Gratuita</label>
+                            <input type="radio" name="tipo-mesa" value="Paga" id="tipo-paga">
+                            <label for="tipo-paga">Paga</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Gêneros e Estilos (selecione até 3)</label>
+                    <div id="tags-mesa" class="tags selectable"></div>
+                </div>
+                <div class="form-group">
+                    <textarea id="descricao-mesa" rows="7" maxlength="2000" required placeholder="Seja bem-vindo, Mestre! Use este espaço para encantar seus futuros jogadores. Um bom anúncio geralmente inclui:
+
+• Uma breve apresentação sobre você.
+• A sinopse da campanha: Qual é a história? Qual o tom (terror, aventura, comédia)?
+• Sistema de jogo: (Ex: D&D 5e, Tormenta20, Ordem Paranormal, GURPS, etc.)
+• Plataformas utilizadas: (Ex: Discord para voz, Roll20 para o mapa, etc.)
+• Dia e horário das sessões: (Ex: Todas as sextas-feiras, das 20h às 23h.)
+• Informações sobre a mesa: Haverá conteúdo sensível? É focado em combate, interpretação ou exploração?
+• O que você espera dos jogadores? (Ex: Compromisso, proatividade, etc.)
+
+Capriche na descrição e boa sorte montando seu grupo!"></textarea>
+                    <small><span id="char-count-mesa">0</span> / 2000</small>
+                </div>
+                <div class="form-actions">
+                    <div class="status-toggle">
+                        <span>Status:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="status-mesa" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span id="status-mesa-label">Buscando Jogadores</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Publicar Mesa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-jogador" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close-btn"><i class="ph ph-x"></i></button>
+            <h2 id="modal-jogador-title">Anunciar como Jogador</h2>
+            <form id="form-anunciar-jogador">
+                <input type="hidden" id="edit-jogador-id">
+                <div class="form-group">
+                    <input type="text" id="titulo-anuncio" required placeholder="Título do Anúncio" maxlength="70">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="discord-jogador" required placeholder="Seu Discord (Ex: nome0000)" maxlength="35">
+                </div>
+                <div class="form-group">
+                    <label>Nível de Experiência</label>
+                    <div class="radio-group-styled">
+                        <input type="radio" name="experiencia" value="Iniciante" id="exp-iniciante" checked>
+                        <label for="exp-iniciante">Iniciante</label>
+                        <input type="radio" name="experiencia" value="Intermediário" id="exp-intermediario">
+                        <label for="exp-intermediario">Intermediário</label>
+                        <input type="radio" name="experiencia" value="Veterano" id="exp-veterano">
+                        <label for="exp-veterano">Veterano</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Gêneros Preferidos (selecione até 3)</label>
+                    <div id="tags-jogador" class="tags selectable"></div>
+                </div>
+                <div class="form-group">
+                    <textarea id="descricao-jogador" rows="7" maxlength="2000" required placeholder="Olá, jogador(a)! Este é o seu espaço para encontrar um grupo incrível. Para facilitar o contato dos mestres, tente incluir:
+
+• Uma breve apresentação sobre você e sua experiência com RPG.
+• Estilos e gêneros de jogo preferidos: (Ex: Gosto de fantasia medieval com foco em investigação.)
+• Sistemas que você conhece ou gostaria de aprender.
+• Sua disponibilidade: (Ex: Noites durante a semana, finais de semana à tarde.)
+• O que você busca em um grupo de RPG? (Ex: Uma galera para se divertir, uma história séria e imersiva, etc.)
+• Onde você joga? (Ex: PC com microfone de boa qualidade, notebook, etc.)
+
+Quanto mais completo seu anúncio, maiores as chances de encontrar a mesa perfeita!"></textarea>
+                    <small><span id="char-count-jogador">0</span> / 2000</small>
+                </div>
+                <div class="form-actions">
+                    <div class="status-toggle">
+                        <span>Status:</span>
+                        <label class="switch">
+                            <input type="checkbox" id="status-jogador" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span id="status-jogador-label">Procurando Mesa</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Publicar Anúncio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="details-modal" class="modal-overlay hidden"><div id="details-modal-content" class="modal-content"></div></div>
+    <div id="notification-modal" class="modal-overlay hidden"><div class="modal-content notification"><h2 id="notification-title">Aviso</h2><p id="notification-message"></p><button id="notification-close-btn" class="btn btn-primary">OK</button></div></div>
+    <div id="confirm-modal" class="modal-overlay hidden"><div class="modal-content notification"><h2 id="confirm-title">Confirmar Ação</h2><p id="confirm-message">Você tem certeza?</p><div class="confirm-actions"><button id="confirm-cancel-btn" class="btn">Cancelar</button><button id="confirm-ok-btn" class="btn btn-danger">Confirmar</button></div></div></div>
+    <div id="admin-modal" class="modal-overlay hidden"><div class="modal-content"><button class="modal-close-btn"><i class="ph ph-x"></i></button><h2>Painel de Moderação</h2><div id="reports-list"></div></div></div>
+    
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
